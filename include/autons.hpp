@@ -18,7 +18,4 @@ void odom_boomerang_injected_pure_pursuit_example();
 void measure_offsets();
 
 void intake_motors_control();
-void loader_piston_control();
-void descore_piston_control();
-
 void skills_auton();

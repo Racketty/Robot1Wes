@@ -284,6 +284,7 @@ void opcontrol() {
 
     pivotup.button_toggle(master.get_digital(DIGITAL_RIGHT));
     descore.button_toggle(master.get_digital(DIGITAL_UP));
+    loader.button_toggle(master.get_digital(DIGITAL_X));
 
     update_lift_pid(lift_target);
     
