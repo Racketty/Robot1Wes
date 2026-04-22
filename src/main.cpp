@@ -58,7 +58,7 @@ void initialize() {
 
   // Autonomous Selector using LLEMU
   ez::as::auton_selector.autons_add({
-      {"Drive\n\nDrive forward and come back", drive_example},
+      /*{"Drive\n\nDrive forward and come back", drive_example},
       {"Turn\n\nTurn 3 times.", turn_example},
       {"Drive and Turn\n\nDrive forward, turn, come back", drive_and_turn},
       {"Drive and Turn\n\nSlow down during drive", wait_until_change_speed},
@@ -72,6 +72,13 @@ void initialize() {
       {"Boomerang\n\nGo to (0, 24, 45) then come back to (0, 0, 0)", odom_boomerang_example},
       {"Boomerang Pure Pursuit\n\nGo to (0, 24, 45) on the way to (24, 24) then come back to (0, 0, 0)", odom_boomerang_injected_pure_pursuit_example},
       {"Measure Offsets\n\nThis will turn the robot a bunch of times and calculate your offsets for your tracking wheels.", measure_offsets},
+      */
+     //{"Drive\n\nDrive forward and spin intake", best_auto}
+      /*{"Drive\n\nDrive forward and spin intake", lever_auton
+      }*/
+
+      {"Drive\n\nDrive forward and spin intake", lever_awp
+      }
   });
 
   // Initialize chassis and auton selector
@@ -240,7 +247,7 @@ void ez_template_extras() {
  * task, not resume it from where it left off.
  */
 
-double lift_target = 50;
+double lift_target = 14;
 double lift_speed_scale = -250; // Default speed
 void update_lift_pid(double target) {
     double kp = 0.75; // Proportional constant (Tune this!)
@@ -278,13 +285,13 @@ void opcontrol() {
 
     if (master.get_digital_new_press(DIGITAL_L2)) {
     // This only returns true once per physical press
-    lift_target = (lift_target == 180) ? 50 : 180;
-    lift_speed_scale = -250; // Fast scale
+    lift_target = (lift_target == 145) ? 14 : 145;
+    lift_speed_scale = -350; // Fast scale
     }
 
     pivotup.button_toggle(master.get_digital(DIGITAL_RIGHT));
     descore.button_toggle(master.get_digital(DIGITAL_UP));
-    loader.button_toggle(master.get_digital(DIGITAL_X));
+    loader.button_toggle(master.get_digital(DIGITAL_Y));
 
     update_lift_pid(lift_target);
     

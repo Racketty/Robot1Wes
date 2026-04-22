@@ -18,4 +18,5 @@ void odom_boomerang_injected_pure_pursuit_example();
 void measure_offsets();
 
 void intake_motors_control();
-void skills_auton();
+void lever_auton();
+void lever_awp();

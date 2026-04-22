@@ -16,7 +16,7 @@ const int SWING_SPEED = 110;
 void default_constants() {
   // P, I, D, and Start I
   chassis.pid_drive_constants_set(20.0, 0.0, 100.0);         // Fwd/rev constants, used for odom and non odom motions
-  chassis.pid_heading_constants_set(11.0, 0.0, 20.0);        // Holds the robot straight while going forward without odom
+  chassis.pid_heading_constants_set(4.0, 0.0, 20.0);        // Holds the robot straight while going forward without odom
   chassis.pid_turn_constants_set(3.0, 0.05, 20.0, 15.0);     // Turn in place constants
   chassis.pid_swing_constants_set(6.0, 0.0, 65.0);           // Swing constants
   chassis.pid_odom_angular_constants_set(6.5, 0.0, 52.5);    // Angular control for odom motions
@@ -374,7 +374,136 @@ void measure_offsets() {
 }
 
 // . . .
-void skills_auton() {
+void lever_auton() {
+  chassis.odom_xyt_set(0_in, 0_in, 0_deg);
   
+  chassis.pid_drive_set(-6_in, 40);
+  chassis.pid_wait();
+
+  chassis.pid_turn_set(38_deg, 50);
+  chassis.pid_wait();
+
+  pros::delay(1000);
+
+  chassis.pid_drive_set(-36_in, 45);
+  chassis.pid_wait();
+
+  intake1.move(127);
+  intake2.move(-127);
+
+  chassis.pid_drive_set(-10_in, 25);
+  chassis.pid_wait();
+
+  pros::delay(1750);
+
+  chassis.pid_drive_set(26_in, 40);
+  chassis.pid_wait();
+
+  pros::delay(750);
+
+  chassis.pid_turn_set(315_deg, 50);
+  chassis.pid_wait();
+
+  pros::delay(750);
+
+  chassis.pid_drive_set(-18_in, 40);
+  chassis.pid_wait();
+
+  pivotup.set(true);
+  intake1.move(-85);
+  intake2.move(85);
+
+  pros::delay(1000);
+
+  chassis.pid_drive_set(-5_in, 40);
+  chassis.pid_wait();
+
+  pros::delay(500);
+
+  chassis.pid_drive_set(49_in, 45);
+  chassis.pid_wait();
+
+  pros::delay(1000);
+
+  chassis.pid_turn_set(185.5_deg, 50);
+  chassis.pid_wait();
+
+  pros::delay(2000);
+
+  intake1.move(127);
+  intake2.move(-127);
+  loader.set(true);
+
+  chassis.pid_drive_set(-16_in, 45);
+  chassis.pid_wait();
+
+  pros::delay(750);
+
+  chassis.pid_drive_set(36_in, 60);
+  chassis.pid_wait();
+
+  lever.move(-110);
+}
+
+void lever_awp() {
+
+chassis.odom_xyt_set(0_in, 0_in, 0_deg);
+
+chassis.pid_drive_set(-32_in, 40);
+chassis.pid_wait();
+
+chassis.pid_turn_set(90_deg, 75);
+chassis.pid_wait();
+
+intake1.move(127);
+intake2.move(-127);
+loader.set(true);
+pivotup.set(true);
+
+pros::delay(500);
+
+lever.move(30);
+
+chassis.pid_drive_set(-12_in, 40);
+chassis.pid_wait();
+
+pros::delay(1000);
+
+chassis.pid_drive_set(12_in, 65);
+chassis.pid_wait();
+
+loader.set(false);
+
+chassis.pid_drive_set(24_in, 65);
+chassis.pid_wait();
+
+lever.move(-100);
+
+pros::delay(1000);
+
+lever.move(30);
+
+pros::delay(1000);
+
+loader.set(true);
+
+chassis.pid_drive_set(-32_in, 40);
+chassis.pid_wait();
+
+chassis.pid_drive_set(2_in, 60);
+chassis.pid_wait();
+
+chassis.pid_drive_set(-3_in, 60);
+chassis.pid_wait();
+
+pros::delay(1000);
+
+chassis.pid_drive_set(12_in, 60);
+chassis.pid_wait();
+
+chassis.pid_turn_set(0_deg, 75);
+chassis.pid_wait();
+
+lever.move(-110);
 }
 // . . .
